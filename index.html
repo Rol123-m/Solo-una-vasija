@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>No me mires a mí, soy solo una vasija — Estudio Bíblico</title>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --bg: #f5f1eb;
+      --card: #ffffff;
+      --muted: #5d5047;
+      --accent: #8B4513;
+      --accent-2: #A0522D;
+      --accent-light: #f5e9e0;
+      --maxw: 1200px;
+      --shadow: 0 10px 30px rgba(139, 69, 19, 0.12);
+      --shadow-light: 0 6px 20px rgba(139, 69, 19, 0.06);
+      --border-radius: 12px;
+      --clay: #D2B48C;
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: Montserrat, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg, var(--bg), #f0ebe5);
+      color: #2b2a27;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    
+    .container {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    /* Header */
+    .church-header {
+      text-align: center;
+      padding: 25px 0;
+      border-bottom: 1px solid rgba(139, 69, 19, 0.2);
+      margin-bottom: 30px;
+      position: relative;
+    }
+    
+    .church-name {
+      font-family: Merriweather, serif;
+      font-size: 28px;
+      color: var(--accent);
+      margin-bottom: 8px;
+      letter-spacing: 0.5px;
+    }
+    
+    .church-motto {
+      font-size: 16px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    
+    .header-icon {
+      position: absolute;
+      top: 25px;
+      right: 20px;
+      color: var(--accent);
+      font-size: 24px;
+    }
+    
+    /* Hero Section */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 30px;
+      align-items: center;
+      background: linear-gradient(135deg, rgba(139, 69, 19, 0.05) 0%, rgba(139, 69, 19, 0.01) 100%);
+      border-radius: var(--border-radius);
+      padding: 35px;
+      margin-bottom: 40px;
+      box-shadow: var(--shadow-light);
+      border: 1px solid rgba(139, 69, 19, 0.1);
+    }
+    
+    @media (min-width: 768px) {
+      .hero {
+        grid-template-columns: 1.2fr 1fr;
+      }
+    }
+    
+    .hero-content h1 {
+      font-family: Merriweather, serif;
+      font-size: 38px;
+      color: #2c3e50;
+      margin-bottom: 15px;
+      line-height: 1.2;
+    }
+    
+    .eyebrow {
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      font-size: 13px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      display: inline-block;
+      padding: 5px 12px;
+      background-color: var(--accent-light);
+      border-radius: 20px;
+    }
+    
+    .lead {
+      color: var(--muted);
+      font-size: 18px;
+      margin-bottom: 25px;
+      line-height: 1.7;
+    }
+    
+    .hero-image {
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      position: relative;
+      height: 100%;
+      min-height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    .hero-image-placeholder {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(45deg, var(--accent), var(--accent-2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      flex-direction: column;
+      padding: 30px;
+      text-align: center;
+    }
+    
+    .placeholder-icon {
+      font-size: 60px;
+      margin-bottom: 20px;
+    }
+    
+    /* Magazine Layout */
+    .magazine-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+    
+    @media (min-width: 992px) {
+      .magazine-layout {
+        grid-template-columns: 2fr 1fr;
+      }
+    }
+    
+    /* Cards */
+    .card {
+      background: var(--card);
+      border-radius: var(--border-radius);
+      padding: 30px;
+      margin-bottom: 30px;
+      box-shadow: var(--shadow-light);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border-left: 4px solid transparent;
+    }
+    
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(139, 69, 19, 0.1);
+      border-left-color: var(--accent);
+    }
+    
+    .clay-card {
+      border-left-color: var(--clay);
+    }
+    
+    .card-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 25px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(139, 69, 19, 0.1);
+    }
+    
+    .card-number {
+      background: var(--accent);
+      color: white;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      margin-right: 18px;
+      font-size: 18px;
+      box-shadow: 0 4px 8px rgba(139, 69, 19, 0.2);
+    }
+    
+    .card-title {
+      font-family: Merriweather, serif;
+      font-size: 26px;
+      color: #2c3e50;
+      margin: 0;
+    }
+    
+    .card-subtitle {
+      font-family: Merriweather, serif;
+      font-size: 22px;
+      color: var(--accent);
+      margin: 20px 0 15px;
+      padding-left: 10px;
+      border-left: 3px solid var(--accent);
+    }
+    
+    .card-content {
+      color: var(--muted);
+    }
+    
+    .card-content ul, .card-content ol {
+      padding-left: 25px;
+      margin-bottom: 20px;
+    }
+    
+    .card-content li {
+      margin-bottom: 10px;
+      line-height: 1.6;
+    }
+    
+    /* Sections */
+    .section-title {
+      display: flex;
+      align-items: center;
+      font-family: Merriweather, serif;
+      font-size: 20px;
+      color: var(--accent);
+      margin-bottom: 15px;
+    }
+    
+    .section-icon {
+      margin-right: 10px;
+      font-size: 20px;
+    }
+    
+    /* Two-column layout for cards */
+    .two-columns {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 25px;
+      margin: 25px 0;
+    }
+    
+    @media (min-width: 768px) {
+      .two-columns {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    
+    /* Quote */
+    .quote {
+      border-left: 4px solid var(--accent);
+      padding: 20px 25px;
+      margin: 25px 0;
+      background: linear-gradient(180deg, #fff 0%, rgba(139, 69, 19, 0.05) 100%);
+      border-radius: 0 8px 8px 0;
+      font-style: italic;
+    }
+    
+    .quote-text {
+      font-family: Merriweather, serif;
+      font-size: 22px;
+      color: var(--accent);
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+    
+    .quote-reference {
+      text-align: right;
+      font-size: 15px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    
+    /* Clay Vessel Illustration */
+    .clay-vessel {
+      width: 150px;
+      height: 180px;
+      background: linear-gradient(to bottom, var(--clay) 0%, #C19A6B 100%);
+      border-radius: 60% 60% 50% 50%;
+      margin: 20px auto;
+      position: relative;
+      box-shadow: 0 8px 20px rgba(139, 69, 19, 0.2);
+    }
+    
+    .clay-vessel:before {
+      content: '';
+      position: absolute;
+      width: 80px;
+      height: 40px;
+      background: var(--clay);
+      border-radius: 50%;
+      top: -20px;
+      left: 35px;
+    }
+    
+    .clay-vessel:after {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 20px;
+      background: rgba(255, 255, 255, 0.3);
+      top: 40px;
+      border-radius: 50%;
+    }
+    
+    /* Interactive Elements */
+    .interactive-element {
+      background: linear-gradient(135deg, #f5f0eb, #ede6df);
+      border-radius: 10px;
+      padding: 20px;
+      margin: 25px 0;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(139, 69, 19, 0.1);
+    }
+    
+    .interactive-element:hover {
+      background: linear-gradient(135deg, #ede6df, #e0d6cc);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(139, 69, 19, 0.1);
+    }
+    
+    .interactive-title {
+      font-family: Merriweather, serif;
+      font-size: 18px;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    
+    /* Sidebar */
+    .sidebar {
+      background: transparent;
+    }
+    
+    .sidebar-card {
+      background: var(--card);
+      border-radius: var(--border-radius);
+      padding: 25px;
+      margin-bottom: 30px;
+      box-shadow: var(--shadow-light);
+    }
+    
+    .sidebar-title {
+      font-family: Merriweather, serif;
+      font-size: 22px;
+      color: #2c3e50;
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid rgba(139, 69, 19, 0.1);
+    }
+    
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 15px;
+    }
+    
+    .tag {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: white;
+      padding: 8px 15px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 3px 6px rgba(139, 69, 19, 0.2);
+    }
+    
+    /* Questions Section */
+    .questions-section {
+      margin-top: 40px;
+    }
+    
+    .question-item {
+      background: linear-gradient(180deg, #fff 0%, #f9f7f5 100%);
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 15px;
+      border-left: 3px solid var(--accent);
+    }
+    
+    .question-text {
+      font-weight: 600;
+      color: #2c3e50;
+      margin-bottom: 15px;
+    }
+    
+    .answer-text {
+      color: var(--muted);
+      padding: 15px;
+      background-color: rgba(139, 69, 19, 0.05);
+      border-radius: 8px;
+      border-left: 3px solid var(--accent-2);
+    }
+    
+    /* Letter Section */
+    .letter-section {
+      background: linear-gradient(180deg, #fff 0%, #f9f7f5 100%);
+      border-radius: var(--border-radius);
+      padding: 30px;
+      margin: 30px 0;
+      border: 1px solid rgba(139, 69, 19, 0.1);
+      font-style: italic;
+    }
+    
+    .letter-header {
+      text-align: center;
+      margin-bottom: 30px;
+      color: var(--accent);
+    }
+    
+    .letter-content {
+      line-height: 1.8;
+      font-size: 17px;
+    }
+    
+    .letter-signature {
+      text-align: right;
+      margin-top: 30px;
+      font-weight: bold;
+      color: var(--accent);
+    }
+    
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 40px 0;
+      margin-top: 50px;
+      color: var(--muted);
+      font-size: 15px;
+      border-top: 1px solid rgba(139, 69, 19, 0.1);
+    }
+    
+    /* Stats & Numbers */
+    .stats-box {
+      display: flex;
+      justify-content: space-around;
+      text-align: center;
+      margin: 30px 0;
+    }
+    
+    .stat-item {
+      padding: 20px;
+    }
+    
+    .stat-number {
+      font-family: Merriweather, serif;
+      font-size: 36px;
+      color: var(--accent);
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+    
+    .stat-label {
+      color: var(--muted);
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    /* Responsive Adjustments */
+    @media (max-width: 767px) {
+      .container {
+        padding: 15px;
+      }
+      
+      .hero {
+        padding: 25px 20px;
+      }
+      
+      .hero-content h1 {
+        font-size: 30px;
+      }
+      
+      .card {
+        padding: 25px 20px;
+      }
+      
+      .card-title {
+        font-size: 22px;
+      }
+      
+      .header-icon {
+        display: none;
+      }
+      
+      .stats-box {
+        flex-direction: column;
+        gap: 20px;
+      }
+    }
+    
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .fade-in {
+      animation: fadeIn 0.6s ease forwards;
+    }
+    
+    .delay-1 { animation-delay: 0.1s; opacity: 0; }
+    .delay-2 { animation-delay: 0.2s; opacity: 0; }
+    .delay-3 { animation-delay: 0.3s; opacity: 0; }
+    .delay-4 { animation-delay: 0.4s; opacity: 0; }
+    .delay-5 { animation-delay: 0.5s; opacity: 0; }
+    
+    /* Clay vessel animation */
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+    
+    .clay-vessel {
+      animation: pulse 3s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Church Header -->
+    <header class="church-header">
+      <div class="church-name">Iglesia Bautista de Sola</div>
+      <div class="church-motto">Solo Cristo Salva</div>
+      <div class="header-icon">
+        <i class="fas fa-jug"></i>
+      </div>
+    </header>
+    
+    <!-- Hero Section -->
+    <section class="hero fade-in">
+      <div class="hero-content">
+        <div class="eyebrow">Estudio Bíblico</div>
+        <h1>No me mires a mí, soy solo una vasija</h1>
+        <p class="lead">El poder de Dios perfeccionado en medio de nuestra debilidad. Un estudio profundo de 2 Corintios 4:7 y la verdad de que somos recipientes frágiles que llevan un tesoro infinitamente valioso.</p>
+        
+        <div class="interactive-element" onclick="scrollToSection('introduction')">
+          <div class="interactive-title">Comenzar Estudio</div>
+          <p>Explora la metáfora de las vasijas de barro y cómo Dios usa nuestra debilidad para mostrar Su poder</p>
+        </div>
+      </div>
+      
+      <div class="hero-image">
+        <div class="hero-image-placeholder">
+          <div class="clay-vessel"></div>
+          <h3 style="color: white; margin-bottom: 10px; margin-top: 20px;">Vasijas de Barro</h3>
+          <p style="color: rgba(255,255,255,0.9);">"Tenemos este tesoro en vasos de barro"<br>2 Corintios 4:7</p>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Stats -->
+    <div class="stats-box fade-in delay-1">
+      <div class="stat-item">
+        <div class="stat-number">3</div>
+        <div class="stat-label">Puntos Clave</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">1</div>
+        <div class="stat-label">Gran Tesoro</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">∞</div>
+        <div class="stat-label">Poder de Dios</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">100%</div>
+        <div class="stat-label">Gloria a Dios</div>
+      </div>
+    </div>
+    
+    <!-- Magazine Layout -->
+    <div class="magazine-layout">
+      <main class="main-content">
+        <!-- Introduction -->
+        <section class="card fade-in delay-2" id="introduction">
+          <div class="card-header">
+            <div class="card-number">1</div>
+            <h2 class="card-title">Introducción: Jonathan Edwards y el Gran Despertar</h2>
+          </div>
+          <div class="card-content">
+            <p>A principios del siglo XVIII, la iglesia en los Estados Unidos vivía uno de los periodos de decadencia espiritual más grande de su historia. En medio de estos tiempos, un joven llamado <strong>Jonathan Edwards</strong> comenzó a trabajar con los jóvenes, predicando el evangelio de manera personal.</p>
+            
+            <div class="quote">
+              <div class="quote-text">Su sermón más famoso, "Pecadores en manos de un Dios airado", marcó el comienzo del Primer Gran Despertar. Miles se convirtieron al Señor en esta etapa, con un impacto internacional y permanente.</div>
+            </div>
+            
+            <p>Jonathan era pastor en una iglesia pequeña en el campo, la mayor parte de su membresía no había nacido de nuevo, y era un predicador monótono que leía literalmente cada palabra de sus sermones. <strong>A pesar de esto, Dios lo escogió como instrumento para este avivamiento.</strong></p>
+            
+            <div class="two-columns">
+              <div>
+                <h4>La Paradoja del Poder Divino</h4>
+                <p>A lo largo de la historia, Dios ha manifestado la grandeza de su poder en vasos de barro, en hombres llenos de imperfecciones pero escogidos por Él.</p>
+              </div>
+              
+              <div>
+                <h4>Un Patrón Bíblico</h4>
+                <p>La Biblia no presenta grandes hombres, sino un gran Dios llevando a cabo Su obra por medio de hombres muy pequeños. Los hombres de Dios son simplemente vasijas que portan un gran tesoro.</p>
+              </div>
+            </div>
+            
+            <div class="interactive-element" onclick="toggleContent('intro-more')">
+              <div class="interactive-title">Pregunta Reflexiva</div>
+              <p>¿Por qué Dios escoge a personas débiles e imperfectas para llevar a cabo Su obra más grande?</p>
+              <div id="intro-more" style="display: none; margin-top: 20px; padding: 15px; background-color: rgba(139, 69, 19, 0.05); border-radius: 8px;">
+                <p>Dios escoge lo débil del mundo para avergonzar a lo fuerte, y lo vil y menospreciado para deshacer lo que es, <strong>a fin de que nadie se jacte en su presencia</strong> (1 Corintios 1:27-29). De esta manera, toda la gloria pertenece exclusivamente a Él.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <!-- Point 1: We Have a Treasure -->
+        <section class="card clay-card fade-in delay-2">
+          <div class="card-header">
+            <div class="card-number">2</div>
+            <h2 class="card-title">I. Tenemos un Tesoro (2 Corintios 4:6-7)</h2>
+          </div>
+          <div class="card-content">
+            <div class="section-title">
+              <i class="fas fa-gem section-icon"></i>
+              <h3>La Gloria del Evangelio</h3>
+            </div>
+            
+            <p>Pablo establece un contraste entre la grandeza del contenido y la bajeza del recipiente:</p>
+            
+            <div class="quote">
+              <div class="quote-text">"Porque Dios, que mandó que de las tinieblas resplandeciese la luz, es el que resplandeció en nuestros corazones, para iluminación del conocimiento de la gloria de Dios en la faz de Jesucristo."</div>
+              <div class="quote-reference">2 Corintios 4:6</div>
+            </div>
+            
+            <p>El tesoro es <strong>el evangelio mismo</strong>: Dios manifestado en la persona de Jesucristo, la gloria de Dios revelada en el rostro de Cristo, hecho visible a través de la predicación del Evangelio.</p>
+            
+            <div class="two-columns">
+              <div>
+                <h4>Contraste con el Antiguo Pacto</h4>
+                <p>Moisés ponía un velo sobre su rostro para que los israelitas no vieran el fin del resplandor que se iba extinguiendo. En contraste, el Nuevo Pacto en Cristo revela una gloria permanente y creciente.</p>
+              </div>
+              
+              <div>
+                <h4>La Paradoja del Contenedor</h4>
+                <p>Un mensaje tan sublime y una gloria tan excelsa no "debería" estar en un recipiente tan frágil. Es como colocar oro puro en una vasija de barro desechable.</p>
+              </div>
+            </div>
+            
+            <div class="interactive-element" onclick="toggleContent('treasure-app')">
+              <div class="interactive-title">Aplicación Práctica</div>
+              <p>¿Estamos conscientes del tesoro que ha sido depositado en nosotros?</p>
+              <div id="treasure-app" style="display: none; margin-top: 20px; padding: 15px; background-color: rgba(139, 69, 19, 0.05); border-radius: 8px;">
+                <p>Muchos no están conscientes del tesoro que han recibido. Estamos tan influenciados por el mundo que hemos torcido la forma correcta de hacer las cosas. Tenemos el orden de valores invertido. No damos prioridad a las cosas que verdaderamente son importantes.</p>
+                <p><strong>Nuestros tesoros determinan nuestro tiempo</strong>. Cuando analizas tu tiempo, aquello a lo que más horas le dedicas, es tu ídolo, tu tesoro verdadero.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <!-- Point 2: We Are Just a Vessel -->
+        <section class="card clay-card fade-in delay-3">
+          <div class="card-header">
+            <div class="card-number">3</div>
+            <h2 class="card-title">II. Somos Solo una Vasija</h2>
+          </div>
+          <div class="card-content">
+            <div class="section-title">
+              <i class="fas fa-jug section-icon"></i>
+              <h3>La Naturaleza del Recipiente</h3>
+            </div>
+            
+            <p>Un tesoro muy grande ha sido depositado en un recipiente muy pequeño, algo muy costoso en algo que carece de valor:</p>
+            
+            <div class="quote">
+              <div class="quote-text">"Pero tenemos este tesoro en vasos de barro, para que la excelencia del poder sea de Dios, y no de nosotros"</div>
+              <div class="quote-reference">2 Corintios 4:7</div>
+            </div>
+            
+            <p>En griego, las vasijas de barro mencionadas en este texto eran las más comunes de todas. Se usaban para guardar cualquier cosa, incluso para contener basura y transportarla.</p>
+            
+            <!-- Letter from a Clay Vessel -->
+            <div class="letter-section">
+              <div class="letter-header">
+                <h3>Carta de una Vasija de Barro</h3>
+                <p>Jerusalén, 7 de diciembre de 2025</p>
+              </div>
+              <div class="letter-content">
+                <p><strong>De parte de:</strong> Una vasija común y corriente</p>
+                <p><strong>Para:</strong> Pastor, misioneros, líderes y demás hermanos de la Iglesia Bautista de Sola</p>
+                
+                <p style="margin-top: 20px;"><strong>Shalom.</strong></p>
+                
+                <p>Agradezco la invitación y el deseo que han mostrado en conocerme en esta mañana. Primeramente, quiero que sepan que <strong>no deben fijar su atención en mí</strong>, porque, en primer lugar, <strong>soy común</strong>.</p>
+                
+                <p>En realidad, si hubiera sido alguna otra vasija no hubiera habido diferencia. Somos alrededor de 16 tipos de vasijas, y a diario desechan en Palestina muchas como yo. Soy común, soy solo otra vasija de barro. Si mi dueño quisiera deshacerse de mí, muy fácilmente podría conseguir otra vasija igual, o mejor. <strong>Soy sustituible</strong>.</p>
+                
+                <p>Soy frágil, he visto a muchas como yo accidentarse y ser desechadas como si se barriera el polvo. Nadie nos ha hecho nunca un funeral, ni nos han recordado con cariño. Soy solo una vasija de barro, ni te imaginas cuán barata soy y lo fácil que es hacerse de una como yo. <strong>De no ser por mi contenido, nadie se fijaría en mí</strong>.</p>
+              </div>
+              <div class="letter-signature">
+                <p>Una vasija de barro</p>
+              </div>
+            </div>
+            
+            <p>Tomando la idea de esta carta, <strong>Pablo está diciendo</strong>: "No se fijen en mí, yo soy un hombre común y corriente, soy ordinario como cualquier hombre. Dios quiso que fuera yo quien predicara su evangelio, pero pudo haber sido otro, y no hubiera habido diferencia."</p>
+            
+            <div class="two-columns">
+              <div>
+                <h4>La Realidad de Nuestra Fragilidad</h4>
+                <p>Somos sustituibles, débiles, nos enfermamos, sentimos hambre, nos irritamos, nos falta amor, misericordia y tolerancia. Si nos miran a nosotros, se desaniman.</p>
+              </div>
+              
+              <div>
+                <h4>La Diferencia es el Tesoro</h4>
+                <p>En medio de nuestra vida ordinaria, en medio de lo más común de un hombre común, en medio de las debilidades de un pequeño ser humano, <strong>lo único que hace la diferencia es el tesoro que está en nosotros</strong>.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <!-- Point 3: We Have a Purpose -->
+        <section class="card clay-card fade-in delay-4">
+          <div class="card-header">
+            <div class="card-number">4</div>
+            <h2 class="card-title">III. Tenemos un Propósito</h2>
+          </div>
+          <div class="card-content">
+            <div class="section-title">
+              <i class="fas fa-bullseye section-icon"></i>
+              <h3>Para que la Excelencia del Poder Sea de Dios</h3>
+            </div>
+            
+            <p>El propósito divino detrás de usar vasijas de barro:</p>
+            
+            <div class="quote">
+              <div class="quote-text">"Para que la excelencia del poder sea de Dios, y no de nosotros"</div>
+              <div class="quote-reference">2 Corintios 4:7b</div>
+            </div>
+            
+            <p>El Señor escogió precisamente a personas débiles y comunes <strong>para que la excelencia del poder, la abundancia del poder, la supereminencia del poder sean de Dios y no de nosotros</strong>.</p>
+            
+            <div class="two-columns">
+              <div>
+                <h4>El Testimonio de Pedro y Juan</h4>
+                <p>Cuando las personas miraban a Pedro y a Juan, lo más que podrían decir es: "Estas personas son del vulgo, no tienen letras, ¿por qué hablan así?" Pero tenían que reconocer que <strong>habían estado con Jesús</strong> (Hechos 4:13).</p>
+              </div>
+              
+              <div>
+                <h4>Dios Invierte el Orden Humano</h4>
+                <p>"Pues mirad, hermanos, vuestra vocación, que no sois muchos sabios según la carne, ni muchos poderosos, ni muchos nobles; sino que lo necio del mundo escogió Dios..." (1 Corintios 1:26-27).</p>
+              </div>
+            </div>
+            
+            <h4 class="card-subtitle">Implicaciones para Nuestras Vidas</h4>
+            
+            <ul>
+              <li><strong>No tenemos que fingir ser fuertes</strong>: La ironía de nuestra hipocresía al hacernos fuertes es que, en el fondo, sabemos que no lo somos.</li>
+              <li><strong>El talento vs. el carácter</strong>: Muchas veces tu talento te llevará a lugares donde tu carácter no será capaz de sostenerte. El talento abre muchas puertas, pero solo el carácter las mantiene abiertas.</li>
+              <li><strong>La cura comienza con el reconocimiento</strong>: No podemos ser curados de una enfermedad que no estamos dispuestos a reconocer. No podemos vencer nuestro pecado si no estamos dispuestos a confesarlo.</li>
+            </ul>
+            
+            <div class="interactive-element" onclick="toggleContent('weakness-strength')">
+              <div class="interactive-title">El Poder en la Debilidad</div>
+              <p>¿Cansado de ser fuerte? ¿Cansado de luchar? ¿Cansado de ti mismo?</p>
+              <div id="weakness-strength" style="display: none; margin-top: 20px; padding: 15px; background-color: rgba(139, 69, 19, 0.05); border-radius: 8px;">
+                <div class="quote">
+                  <div class="quote-text">"Y me ha dicho: Bástate mi gracia; porque mi poder se perfecciona en la debilidad. Por tanto, de buena gana me gloriaré más bien en mis debilidades, para que repose sobre mí el poder de Cristo. Porque cuando soy débil, entonces soy fuerte."</div>
+                  <div class="quote-reference">2 Corintios 12:9-10</div>
+                </div>
+                <p><strong>Tengo buenas noticias para ti</strong>: El poder de Dios se perfecciona en nuestra debilidad. No tienes que ser fuerte; en el momento en que eres débil, justo ahí comienza la fortaleza. En el momento en que dices "no tengo fuerzas", Dios te dice: "No temas, yo te ayudo".</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <!-- Conclusion -->
+        <section class="card fade-in delay-5">
+          <div class="card-header">
+            <div class="card-number">5</div>
+            <h2 class="card-title">Conclusión: La Humildad Creciente de Pablo</h2>
+          </div>
+          <div class="card-content">
+            <p>Observemos cómo Pablo creció en humildad a lo largo de su ministerio:</p>
+            
+            <div class="two-columns">
+              <div>
+                <h4>Gálatas (48 d.C.)</h4>
+                <div class="quote">
+                  <div class="quote-text">"Pero de los que tenían reputación de ser algo... a mí, pues, los de reputación nada nuevo me comunicaron."</div>
+                  <div class="quote-reference">Gálatas 2:6</div>
+                </div>
+              </div>
+              
+              <div>
+                <h4>1 Corintios (56 d.C.)</h4>
+                <div class="quote">
+                  <div class="quote-text">"Porque yo soy el más pequeño de los apóstoles, que no soy digno de ser llamado apóstol, porque perseguí a la iglesia de Dios."</div>
+                  <div class="quote-reference">1 Corintios 15:9</div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="quote" style="margin-top: 20px;">
+              <div class="quote-text">"Palabra fiel y digna de ser recibida por todos: que Cristo Jesús vino al mundo para salvar a los pecadores, de los cuales yo soy el primero."</div>
+              <div class="quote-reference">1 Timoteo 1:15 (62 d.C.)</div>
+            </div>
+            
+            <p><strong>Dios transforma nuestro carácter</strong>. Mientras Pablo creció en conocimiento, creció en humildad. Si eres como yo, de los que se cansó de ser fuerte, te invito a orar en esta mañana:</p>
+            
+            <ul>
+              <li>Agradecer a Dios porque su poder se perfecciona en nuestra debilidad</li>
+              <li>Darle gracias a Dios porque ha escogido vasijas de barro</li>
+              <li>Darle gloria a Dios porque la excelencia del poder es suya</li>
+            </ul>
+            
+            <div class="interactive-element" onclick="scrollToSection('introduction')">
+              <div class="interactive-title">Reflexión Final</div>
+              <p>Espero verte en el futuro, y si Dios te prospera, y te va bien, y te da una familia sólida, y un ministerio bendecido, y te usa con poder... cuando las luces se enfoquen en ti y las personas comiencen a aplaudirte y a admirarte, cuando quieran exaltar a la vasija por encima del tesoro, <strong>anhelo escucharte decir</strong>:</p>
+              <p style="margin-top: 10px; font-weight: bold; color: var(--accent);">"Un momento, no me mires a mí, soy solo una vasija. La excelencia del poder, y toda la gloria pertenece al que vive y reina por los siglos de los siglos."</p>
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px solid rgba(139, 69, 19, 0.1);">
+              <p><strong>No me mires a mí, soy solo una vasija.</strong></p>
+              <p style="color: var(--muted); margin-top: 10px;">Rolando Yohamed Desdín García</p>
+            </div>
+          </div>
+        </section>
+      </main>
+      
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-card fade-in delay-1">
+          <h3 class="sidebar-title">Texto Clave</h3>
+          <div class="quote">
+            <div class="quote-text">"Pero tenemos este tesoro en vasos de barro, para que la excelencia del poder sea de Dios, y no de nosotros"</div>
+            <div class="quote-reference">2 Corintios 4:7</div>
+          </div>
+          <div class="clay-vessel" style="margin: 20px auto;"></div>
+        </div>
+        
+        <div class="sidebar-card fade-in delay-2">
+          <h3 class="sidebar-title">Conceptos Clave</h3>
+          <div class="tags">
+            <div class="tag">Vasija de Barro</div>
+            <div class="tag">Tesoro del Evangelio</div>
+            <div class="tag">Debilidad</div>
+            <div class="tag">Poder de Dios</div>
+            <div class="tag">Humildad</div>
+            <div class="tag">Gloria a Dios</div>
+            <div class="tag">Jonathan Edwards</div>
+            <div class="tag">Gran Despertar</div>
+          </div>
+        </div>
+        
+        <div class="sidebar-card fade-in delay-3">
+          <h3 class="sidebar-title">Versículos Relacionados</h3>
+          <ul>
+            <li>2 Corintios 12:9-10</li>
+            <li>1 Corintios 1:26-29</li>
+            <li>Isaías 40:29-31</li>
+            <li>Proverbios 28:13</li>
+            <li>Hechos 4:13</li>
+            <li>Gálatas 2:6-8</li>
+            <li>1 Corintios 15:9</li>
+            <li>1 Timoteo 1:15</li>
+          </ul>
+        </div>
+        
+        <div class="sidebar-card fade-in delay-4">
+          <h3 class="sidebar-title">Para Reflexionar</h3>
+          <p><strong>Preguntas para examen personal:</strong></p>
+          <ul>
+            <li>¿Estoy consciente del tesoro que Dios ha depositado en mí?</li>
+            <li>¿Reconozco honestamente que soy solo una vasija de barro?</li>
+            <li>¿A quién estoy dando la gloria en mi vida y ministerio?</li>
+            <li>¿Estoy fingiendo ser fuerte cuando en realidad soy débil?</li>
+            <li>¿Busco ayuda cuando necesito ser sanado o cambio?</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="footer fade-in delay-5">
+      <p>Iglesia Bautista de Sola — Solo Cristo Salva</p>
+      <p>Estudio bíblico: No me mires a mí, soy solo una vasija</p>
+      <p style="margin-top: 15px; font-size: 14px; color: #888;">"Cuando soy débil, entonces soy fuerte." - 2 Corintios 12:10</p>
+    </footer>
+  </div>
+
+  <script>
+    // Función para desplazarse suavemente a una sección
+    function scrollToSection(sectionId) {
+      document.getElementById(sectionId).scrollIntoView({
+        behavior: 'smooth'
+      });
+    }
+    
+    // Función para mostrar/ocultar contenido adicional
+    function toggleContent(elementId) {
+      const element = document.getElementById(elementId);
+      if (element.style.display === 'none' || element.style.display === '') {
+        element.style.display = 'block';
+      } else {
+        element.style.display = 'none';
+      }
+    }
+    
+    // Añadir interactividad a las tarjetas
+    document.addEventListener('DOMContentLoaded', function() {
+      const cards = document.querySelectorAll('.card');
+      
+      cards.forEach(card => {
+        card.addEventListener('click', function(e) {
+          // Solo activar si no se hizo clic en un elemento interactivo interno
+          if (!e.target.closest('.interactive-element')) {
+            this.classList.toggle('expanded');
+          }
+        });
+      });
+      
+      // Añadir animaciones al hacer scroll
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+      };
+      
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('fade-in');
+          }
+        });
+      }, observerOptions);
+      
+      // Observar elementos con clase fade-in pero que aún no se han mostrado
+      document.querySelectorAll('.fade-in').forEach(el => {
+        observer.observe(el);
+      });
+    });
+  </script>
+</body>
+</html>
